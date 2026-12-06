@@ -3,7 +3,7 @@
 > 知乎黑客松 S3｜赛道：**AI × 陪伴与交互**
 
 **在线体验：** https://37o5jlml5m7wa034mfq.traesite.cn
-**演示视频：** [videos/](./videos)（90 秒，真实操作）
+**演示视频：** https://lxiayu.github.io/kanshan-companion/videos/ （点开即播放）
 
 ---
 
