@@ -51,20 +51,26 @@ https://github.com/Lxiayu/kanshan-companion
 ## 视频介绍链接
 
 ```
-https://github.com/Lxiayu/kanshan-companion/tree/main/videos
+https://lxiayu.github.io/kanshan-companion/videos/
 ```
 
-**说明**：这是仓库里的视频目录，目录内已有 `README.md` 说明视频内容与命名规则。
+**点开就是播放器，不用再点第二次。** 已验证：页面 200、视频 `readyState=4`、控制条可见、标题自动显示时长。
 
-**补充视频后无需改这个链接**：把 `demo.mp4` 放进 `videos/` 目录推上去，评委打开这个目录链接就能看到并点开播放。
+目录里已放 `看山学伴-演示视频.mp4`（1 秒占位版，画面显示项目名与「演示视频即将上线」）。
 
-如果平台要求「必须是一个视频地址」而不是目录，改成：
+**替换方式**：用**同名文件**覆盖上传到 `videos/` 即可，页面和链接都不需要改：
 
+```bash
+# 录好后
+cp 你的视频.mp4 "videos/看山学伴-演示视频.mp4"
+# 然后推上去（或用 GitHub 网页上传）
 ```
-https://github.com/Lxiayu/kanshan-companion/blob/main/videos/demo.mp4
-```
 
-> ⚠️ 后一个链接在视频上传前会 404，所以**上传视频之前先用目录链接**。
+录制建议：1280×720 或 1920×1080，H.264，加 `+faststart` 可边下边播：
+
+```bash
+ffmpeg -i 源.mp4 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "看山学伴-演示视频.mp4"
+```
 
 ---
 
