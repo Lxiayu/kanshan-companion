@@ -1,0 +1,20 @@
+{
+  "name": "kanshan-companion",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "知乎黑客松 S3 看山学伴：学习证据引擎 × 陪伴专注 × 苏格拉底复盘",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm --prefix web-app test && npm --prefix zhihu-proxy test && npm run test:server",
+    "test:server": "node --test server/index.test.js",
+    "test:proxy": "npm --prefix zhihu-proxy test",
+    "build": "npm --prefix web-app run build",
+    "lint": "npm --prefix web-app run lint",
+    "start": "node server/index.js",
+    "start:local": "node --env-file=.env.local server/index.js",
+    "serve": "node server/index.js"
+  }
+}

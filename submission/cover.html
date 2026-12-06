@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>看山学伴 · 封面与图标</title>
+<style>
+  :root {
+    --bg: #F1F4EF;
+    --surface: #FBFCF8;
+    --ink: #17231E;
+    --muted: #5B6B61;
+    --primary: #1F5A46;
+    --primary-soft: #D8E8DC;
+    --secondary: #C66A4A;
+    --tertiary: #5B7C99;
+    --line: #D5DED2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+
+  /* ---------- 16:9 cover ---------- */
+  .cover {
+    position: relative;
+    width: 1536px;
+    height: 864px;
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #E4EFE6 0%, transparent 60%),
+      linear-gradient(160deg, #F7FAF5 0%, #EDF2EB 55%, #E6EDE4 100%);
+    padding: 72px 84px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .contours {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='%231F5A46' stroke-width='1.4' opacity='.55'%3E%3Cpath d='M-100 640C120 460 300 700 520 512S920 460 1320 200'/%3E%3Cpath d='M-90 684C134 504 318 744 542 556S946 504 1330 248'/%3E%3Cpath d='M-80 728C148 548 336 788 564 600S972 548 1340 296'/%3E%3Cpath d='M-110 596C106 416 282 656 498 468S906 416 1310 152'/%3E%3Cpath d='M-120 552C92 372 264 612 476 424S890 372 1300 108'/%3E%3Cpath d='M-130 508C78 328 246 568 454 380S874 328 1290 64'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 1200px 800px;
+    background-position: right -60px bottom -40px;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(245deg, #000 0%, #000 45%, transparent 82%);
+    -webkit-mask-image: linear-gradient(245deg, #000 0%, #000 45%, transparent 82%);
+  }
+  .top { position: relative; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand-mark {
+    width: 52px; height: 52px; border-radius: 15px;
+    background: var(--primary); display: grid; place-items: center;
+    box-shadow: 0 10px 24px -12px rgba(31,90,70,.55);
+  }
+  .brand-mark svg { width: 27px; height: 27px; }
+  .brand-name { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .brand-sub { font-size: 11.5px; letter-spacing: .16em; color: var(--muted); font-weight: 600; margin-top: 3px; }
+  .track {
+    font-size: 14px; font-weight: 600; color: var(--primary);
+    background: rgba(216,232,220,.75); border: 1px solid rgba(31,90,70,.16);
+    padding: 9px 18px; border-radius: 999px;
+  }
+
+  .main { position: relative; display: grid; grid-template-columns: 1fr 430px; gap: 60px; align-items: center; }
+  .eyebrow { font-size: 15px; font-weight: 700; color: var(--primary); letter-spacing: .04em; }
+  h1 { font-size: 74px; line-height: 1.04; letter-spacing: -.035em; font-weight: 600; margin-top: 20px; }
+  h1 .light { color: var(--primary); }
+  .lede { margin-top: 24px; font-size: 21px; line-height: 1.72; color: var(--muted); max-width: 640px; }
+  .lede strong { color: var(--ink); font-weight: 700; }
+
+  .caps { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 11px; }
+  .cap {
+    font-size: 14.5px; font-weight: 600; padding: 10px 17px; border-radius: 11px;
+    background: rgba(251,252,248,.85); border: 1px solid var(--line); color: var(--ink);
+  }
+  .cap.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .panel {
+    background: rgba(251,252,248,.82);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 26px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 28px 60px -40px rgba(23,35,30,.4);
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; }
+  .panel-title { font-size: 15px; font-weight: 700; }
+  .panel-tag { font-size: 11px; font-weight: 700; color: var(--secondary); background: rgba(247,226,216,.7); padding: 5px 10px; border-radius: 999px; }
+  .exchange { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { font-size: 13.5px; line-height: 1.6; padding: 12px 15px; border-radius: 13px; }
+  .msg.user { background: #17231E; color: #E7EEE8; align-self: flex-end; max-width: 88%; border-bottom-right-radius: 4px; }
+  .msg.sys { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+  .msg.sys b { color: var(--secondary); font-weight: 700; }
+  .check { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .check-row { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); padding: 5px 0; }
+  .check-row b { color: var(--ink); font-weight: 700; }
+  .bar { height: 6px; border-radius: 999px; background: #E4E9E1; overflow: hidden; margin-top: 12px; }
+  .bar i { display: block; height: 100%; width: 62%; border-radius: 999px; background: linear-gradient(90deg, #1F5A46, #6F8F5E); }
+
+  .bottom { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+  .quote { font-size: 19px; color: var(--ink); font-weight: 600; }
+  .quote span { color: var(--primary); }
+  .meta { font-size: 12.5px; color: var(--muted); text-align: right; line-height: 1.7; }
+
+  /* ---------- icon ---------- */
+  .icon-wrap {
+    width: 512px; height: 512px;
+    background: linear-gradient(155deg, #2A6A53 0%, #1F5A46 55%, #174435 100%);
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+  }
+  .icon-wrap::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(360px 260px at 78% 12%, rgba(159,199,173,.38), transparent 65%);
+  }
+  .icon-mark { position: relative; z-index: 1; width: 300px; height: 300px; }
+</style>
+</head>
+<body>
+
+<!-- ============ 16:9 cover ============ -->
+<section class="cover" id="cover">
+  <div class="contours"></div>
+
+  <div class="top">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 20 5.5-10 4 6.5L16 10l5 10z"/>
+          <circle cx="17.5" cy="5.5" r="2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">看山学伴</div>
+        <div class="brand-sub">AI LEARNING COMPANION</div>
+      </div>
+    </div>
+    <div class="track">AI × 陪伴与交互</div>
+  </div>
+
+  <div class="main">
+    <div>
+      <div class="eyebrow">学习证据引擎</div>
+      <h1 class="serif">不猜你会不会，<br /><span class="light">帮你确认。</span></h1>
+      <p class="lede">
+        它不记录你看了多少，而检查你现在<strong>真正能解释、能应用、能迁移</strong>什么。
+        指出你解释里的认知缺口，用迁移任务验证，再拿真实表现校准你的信心。
+      </p>
+      <div class="caps">
+        <div class="cap on">概念体检</div>
+        <div class="cap">迁移训练</div>
+        <div class="cap">信心校准</div>
+        <div class="cap">知识新鲜度</div>
+        <div class="cap">目标编译</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">概念体检 · 上下文</div>
+        <div class="panel-tag">发现可疑缺口</div>
+      </div>
+      <div class="exchange">
+        <div class="msg user">上下文就是提示词，写长一点就等于给了上下文。</div>
+        <div class="msg sys">
+          你混淆了<b>任务说明</b>和<b>判断依据</b>。<br />
+          如果只把提示词写长，却不给背景资料，模型凭什么知道你的具体情况？
+        </div>
+      </div>
+      <div class="check">
+        <div class="check-row"><span>解释证据 explain</span><b>已记录</b></div>
+        <div class="check-row"><span>迁移证据 transfer</span><b>待完成</b></div>
+        <div class="check-row"><span>当前判定</span><b>需要验证</b></div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="quote">严谨第一，陪伴第二。<span>先确认，再前进。</span></div>
+    <div class="meta">网页 + 透明桌面伙伴<br />本地数据 · 无需登录</div>
+  </div>
+</section>
+
+<!-- ============ square icon ============ -->
+<section class="icon-wrap" id="icon" style="display:none">
+  <svg class="icon-mark" viewBox="0 0 200 200" fill="none">
+    <circle cx="150" cy="46" r="16" fill="#E7D8B8"/>
+    <path d="M14 156 L66 58 L114 140 L136 108 L186 156 Z" fill="#FBFCF8"/>
+    <path d="M40 172 H160" stroke="#9CC5AD" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<script>
+  const params = new URLSearchParams(location.search)
+  const mode = params.get('mode')
+  if (mode === 'icon') {
+    document.getElementById('cover').style.display = 'none'
+    document.getElementById('icon').style.display = 'grid'
+    document.body.style.width = '512px'
+    document.body.style.height = '512px'
+  } else {
+    document.body.style.width = '1536px'
+    document.body.style.height = '864px'
+  }
+</script>
+</body>
+</html>
