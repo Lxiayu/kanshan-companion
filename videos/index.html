@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>看山学伴 · 演示视频 | 知乎黑客松 S3</title>
+    <meta name="description" content="看山学伴：不猜你会不会，帮你确认。AI 学习伙伴 + 学习证据引擎。" />
+    <style>
+      :root {
+        --ink: #17231e;
+        --muted: #5c6b64;
+        --pine: #1e3a2f;
+        --moss: #a8c0b0;
+        --paper: #fbf9f5;
+        --line: rgba(30, 58, 47, 0.14);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--pine);
+        color: var(--paper);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        padding: 28px 24px 20px;
+        text-align: center;
+      }
+      .brand {
+        font-family: "Songti SC", "Noto Serif CJK SC", serif;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin: 0;
+      }
+      .tagline {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: var(--moss);
+        letter-spacing: 0.08em;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 16px 16px;
+      }
+      .player {
+        width: min(1100px, 100%);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0b1512;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(168, 192, 176, 0.18);
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #0b1512;
+      }
+      .note {
+        padding: 14px 18px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--moss);
+        border-top: 1px solid rgba(168, 192, 176, 0.14);
+      }
+      footer {
+        padding: 18px 24px 30px;
+        text-align: center;
+        font-size: 12px;
+        color: rgba(168, 192, 176, 0.72);
+        line-height: 1.9;
+      }
+      a { color: var(--moss); text-decoration: none; border-bottom: 1px solid rgba(168, 192, 176, 0.4); }
+      a:hover { color: var(--paper); }
+      @media (max-width: 640px) {
+        .brand { font-size: 24px; }
+        header { padding: 20px 16px 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 class="brand">看山学伴</h1>
+      <p class="tagline">学习证据引擎 · 知乎黑客松 S3 · AI × 陪伴与交互</p>
+    </header>
+
+    <main>
+      <div class="player">
+        <video
+          id="demo"
+          controls
+          playsinline
+          preload="metadata"
+          poster=""
+        >
+          <source src="./看山学伴-演示视频.mp4" type="video/mp4" />
+          你的浏览器不支持 HTML5 视频。可以
+          <a href="./看山学伴-演示视频.mp4">直接下载视频</a>。
+        </video>
+        <div class="note">
+          90 秒真实操作演示：学习对话的苏格拉底追问 → 找知乎依据 → 复习卡片校准 → 能力实验室概念体检。
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      在线体验：<a href="https://37o5jlml5m7wa034mfq.traesite.cn" target="_blank" rel="noopener">37o5jlml5m7wa034mfq.traesite.cn</a>
+      &nbsp;·&nbsp;
+      开源仓库：<a href="https://github.com/Lxiayu/kanshan-companion" target="_blank" rel="noopener">github.com/Lxiayu/kanshan-companion</a>
+      <br />
+      刘看山形象素材来自知乎官方黑客松素材包，仅比赛期间使用。
+    </footer>
+
+    <script>
+      // 元数据加载后显示总时长，便于评委判断是否看完整段。
+      const video = document.getElementById('demo')
+      video.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          document.title = `看山学伴 · 演示视频（${Math.round(video.duration)} 秒）`
+        }
+      })
+    </script>
+  </body>
+</html>
