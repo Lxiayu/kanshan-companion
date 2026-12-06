@@ -1,7 +1,7 @@
-# TRAE 公网部署提示词（2026-12-07 版，可直接粘贴）
+# TRAE 公网部署提示词（2026-12-07 修订版，可直接粘贴）
 
 > 用法：在 TRAE 中把工作目录设为 `kanshan-companion`，新建对话，把下面「提示词正文」整段粘贴进去。
-> 上一版（2026-12-06）已过期：知乎改为同源接口、`npm start` 不再依赖 `.env.local`，并补充了页面级验收。
+> 本版重要变更：源码中的内置 Key 已全部移除（为了能开源到 GitHub），部署时**必须**在平台配置环境变量，否则 AI 会降级、知乎返回 503。
 
 ---
 
@@ -28,7 +28,7 @@
 
 1. **知乎不需要单独部署代理。** 前端默认请求同源 `/api/zhihu/search`。`zhihu-proxy/` 只是可选的自建代理，部署时忽略它。
 2. **启动命令用 `npm start` 或 `node server/index.js`，不要用 `npm run start:local`。** 后者会读取本地 `.env.local`（已被 gitignore，线上不存在），会启动失败。
-3. **不配置任何环境变量也能启动成功。** `server/index.js` 内置了比赛评审期的演示 AI Key 与知乎 Secret（本机实测 `/api/health` 返回 `ai: configured`、`zhihu: configured`）。环境变量只用于覆盖它们。
+3. **必须配置环境变量。** 源码中已不含任何密钥（已开源到 GitHub，密钥只在本机 `.env.local`）。平台需要配置 `DEMO_AI_API_KEY` / `DEMO_AI_BASE_URL` / `DEMO_AI_MODEL` / `ZHIHU_ACCESS_SECRET`；不配也能启动，但 `ai` 会变成 `unconfigured`（自动走离线演示），知乎接口返回 503。**部署完成后 `/api/health` 必须是 `{"ai":"configured","zhihu":"configured"}`，否则视为部署不完整。**
 4. **`web-app/dist` 已存在时不需要重新构建。** 只有改前端才需要 `npm --prefix web-app ci && npm --prefix web-app run build`，且 Node 必须满足 `^20.19.0 || >=22.12.0`。
 5. **必须部署在域名根路径。** `dist/index.html` 引用的是 `/assets/...`，挂到 `/app` 之类子路径会白屏。
 
@@ -41,18 +41,20 @@
 5. `/api/zhihu/search?q=指令结构` 返回至少 1 条 `zhihu.com` 结果
 6. 前端产物中不含任何 API Key
 
-## 环境变量（全部可选）
+## 环境变量（前四项必填）
 
-| 变量 | 作用 |
-|---|---|
-| `DEMO_AI_API_KEY` | 覆盖内置演示 AI Key |
-| `DEMO_AI_BASE_URL` | OpenAI 兼容 Base URL，如 `https://api.deepseek.com/v1` |
-| `DEMO_AI_MODEL` | 模型名，如 `deepseek-chat` |
-| `DEMO_AI_TOTAL_REQUESTS` | 演示额度，默认 300 |
-| `DEMO_AI_TIMEOUT_MS` | 上游超时，默认 20000 |
-| `ZHIHU_ACCESS_SECRET` | 覆盖内置知乎 Secret |
-| `QUOTA_FILE` | 额度持久化路径，默认项目根 `.demo-quota.json` |
-| `PORT` | 监听端口，默认 8080 |
+| 变量 | 必填 | 作用 |
+|---|---|---|
+| `DEMO_AI_API_KEY` | **是** | 演示 AI Key |
+| `DEMO_AI_BASE_URL` | **是** | OpenAI 兼容 Base URL，如 `https://api.tu-zi.com/v1` |
+| `DEMO_AI_MODEL` | **是** | 模型名，如 `deepseek-v4.1-flash-1017` |
+| `ZHIHU_ACCESS_SECRET` | **是** | 知乎开放平台 Access Secret |
+| `DEMO_AI_TOTAL_REQUESTS` | 否 | 演示额度，默认 300 |
+| `DEMO_AI_TIMEOUT_MS` | 否 | 上游超时，默认 20000 |
+| `QUOTA_FILE` | 否 | 额度持久化路径，默认项目根 `.demo-quota.json` |
+| `PORT` | 否 | 监听端口，默认 8080 |
+
+> 密钥从哪来：问项目作者要，或使用自己的。**不要**把密钥写进任何被提交的文件。
 
 如果平台文件系统是临时的，`QUOTA_FILE` 会随实例重启重置；可接受，但要在汇报里说明。
 
@@ -70,6 +72,7 @@
 - 目录 `web-app/dist`，SPA 回退到 `index.html`
 - 页面完整可用，AI 自动降级为离线演示，知乎不可用
 - **不要伪造接口成功**，如实说明降级范围
+- 注意：纯静态托管会丢掉 AI 与知乎，属于明显降级，优先争取 Node 运行环境
 
 ## 部署后必须实测并逐条汇报
 

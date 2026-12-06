@@ -21,9 +21,10 @@ node server/index.js
 # 1. 构建前端
 npm --prefix web-app run build
 
-# 2. 准备环境变量（可选：不填也能启动，走内置演示额度）
+# 2. 准备环境变量（AI 与知乎都需要）
 cp .env.example .env.local
-# 编辑 .env.local 可覆盖 DEMO_AI_API_KEY / ZHIHU_ACCESS_SECRET
+# 填 DEMO_AI_API_KEY / DEMO_AI_BASE_URL / DEMO_AI_MODEL / ZHIHU_ACCESS_SECRET
+# 不填也能启动：页面与学习闭环完整可用，AI 走离线演示、知乎不可用
 
 # 3. 启动（Node 20.19+，零依赖）
 node --env-file=.env.local server/index.js   # 本地：读 .env.local
@@ -35,11 +36,11 @@ node --env-file=.env.local server/index.js   # 本地：读 .env.local
 
 | 变量 | 必填 | 说明 |
 |---|---|---|
-| `DEMO_AI_API_KEY` | 否 | 覆盖内置演示 AI Key |
-| `DEMO_AI_BASE_URL` | 否 | OpenAI 兼容 Base URL |
-| `DEMO_AI_MODEL` | 否 | 模型名 |
+| `DEMO_AI_API_KEY` | **是** | 演示 AI Key（服务端已不含任何内置 Key） |
+| `DEMO_AI_BASE_URL` | **是** | OpenAI 兼容 Base URL |
+| `DEMO_AI_MODEL` | **是** | 模型名 |
 | `DEMO_AI_TOTAL_REQUESTS` | 否 | 总额度，默认 300 |
-| `ZHIHU_ACCESS_SECRET` | 否 | 知乎搜索；不填使用服务端内置比赛演示 Secret |
+| `ZHIHU_ACCESS_SECRET` | **是** | 知乎搜索；不填则知乎功能返回 503 |
 | `PORT` | 否 | 默认 8080 |
 | `QUOTA_FILE` | 否 | 额度持久化路径 |
 
