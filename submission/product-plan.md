@@ -4,7 +4,7 @@
 > **参赛形式**：个人
 > **在线体验**：https://37o5jlml5m7wa034mfq.traesite.cn
 > **开源仓库**：https://github.com/Lxiayu/kanshan-companion
-> **演示视频**：https://github.com/Lxiayu/kanshan-companion/tree/main/videos
+> **演示视频**：https://lxiayu.github.io/kanshan-companion/videos/
 
 ---
 
@@ -459,6 +459,6 @@ AI 让「拿到答案」的成本趋近于零，于是学习的瓶颈发生了�
 |---|---|
 | 在线体验 | https://37o5jlml5m7wa034mfq.traesite.cn |
 | 开源仓库 | https://github.com/Lxiayu/kanshan-companion |
-| 演示视频 | https://github.com/Lxiayu/kanshan-companion/tree/main/videos |
+| 演示视频 | https://lxiayu.github.io/kanshan-companion/videos/ |
 | 技术设计文档 | 仓库 `docs/02-technical-design.md` |
 | 测试与验收证据 | 仓库 `evidence/` |
