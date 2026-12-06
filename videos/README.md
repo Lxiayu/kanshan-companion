@@ -1,13 +1,26 @@
-# 演示视频 / Demo Videos
+# 演示视频 / Demo Video
 
-> 「看山学伴」的演示视频目录。提交表单里的「视频介绍链接」指向本目录。
+**▶ 在线观看（点开即播放）：** https://lxiayu.github.io/kanshan-companion/videos/
 
-**▶ 观看视频：** [demo.mp4](./demo.mp4) —— 视频上传后点这里，GitHub 会直接在浏览器里播放。
+> 提交表单的「视频介绍链接」请填上面这个地址。
 
-- 本目录（推荐提交这个链接）：https://github.com/Lxiayu/kanshan-companion/tree/main/videos
-- 直接播放（视频上传后可用）：https://github.com/Lxiayu/kanshan-companion/blob/main/videos/demo.mp4
+## 当前状态
 
-上传视频后，本目录的文件列表里会直接出现 `demo.mp4`，点击即可播放；上面的链接也会同时生效。
+目录内已有 `看山学伴-演示视频.mp4`（1 秒占位版，显示项目名与「演示视频即将上线」）。
+
+**替换方式**：用同名的 `看山学伴-演示视频.mp4` 覆盖上传即可，页面、链接、文件名都不用改。
+
+## 文件说明
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | 播放器页面（GitHub Pages 入口） |
+| `看山学伴-演示视频.mp4` | 演示视频本体 |
+| `404.html` | Pages 的自定义 404 |
+
+## 为什么需要 index.html
+
+GitHub 对 `.mp4` 的 blob 页面只显示「View raw」，raw 链接的 MIME 是 `application/octet-stream`，浏览器会当成文件下载而不是播放。所以这里放一个 HTML 播放器页，通过 GitHub Pages 托管，评委点开链接就能直接看到播放器。
 
 ## 视频内容（计划 90 秒，真实操作）
 
@@ -20,10 +33,12 @@
 | 60–80s | 能力实验室：概念体检识别「把上下文等同于提示词」的缺口 |
 | 80–90s | 看山桌宠（可选）+ 结束页 |
 
-## 命名与体积
+## 规格建议
 
-- 文件名统一为 `demo.mp4`；
-- 单个文件需小于 100MB（GitHub 硬限制）。超出时改用 GitHub Release 附件或外部视频平台，并把链接补到本文件顶部。
+- 分辨率 1280×720 或 1920×1080，H.264 + AAC；
+- 文件小于 100MB（GitHub 单文件硬限制）；
+- 建议 `+faststart`，网页可边下边播：
+  `ffmpeg -i 源.mp4 -c:v libx264 -pix_fmt yuv420p -movflags +faststart 看山学伴-演示视频.mp4`
 
 ## 在线体验
 
