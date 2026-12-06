@@ -73,21 +73,36 @@ AI 让「获取答案」变得极其廉价，于是学习的瓶颈从「找不�
 
 ## 本地运行
 
+**前置**：Node.js ≥ 20.19（Vite 8 要求 `^20.19.0 || >=22.12.0`）。
+
 ```bash
-npm test                      # web-app + server + zhihu-proxy
+# 1. 先构建前端（dist 未提交，必须构建后才能访问页面）
+cd web-app && npm ci && npm run build && cd ..
 
-cd web-app && npm ci && npm run dev     # http://127.0.0.1:5173
+# 2. 启动服务 → http://127.0.0.1:8080
+npm start
 
-# 完整服务（含真实 AI 与知乎代理）
-cp .env.example .env.local    # 填 DEMO_AI_API_KEY / ZHIHU_ACCESS_SECRET
-npm --prefix web-app run build
-npm run start:local           # http://127.0.0.1:8080
+# 3.（可选）开启真实 AI 与知乎检索
+cp .env.example .env.local     # 填 DEMO_AI_API_KEY / DEMO_AI_BASE_URL / DEMO_AI_MODEL / ZHIHU_ACCESS_SECRET
+npm run start:local            # 读取 .env.local 启动
 
-# 桌面（可选）
+# 开发模式（热更新，不含服务端代理）
+cd web-app && npm run dev      # http://127.0.0.1:5173
+
+# 桌面端（可选）
 cd desktop-shell && npm run desktop:build:debug
 ```
 
-> 不配置任何 Key 也能启动：AI 会自动走离线演示模式，学习闭环完整可用。知乎功能需要 `ZHIHU_ACCESS_SECRET`。
+> **不配置 Key 也能完整使用学习闭环**：AI 自动走离线演示，知乎显示明确提示。
+> 但**必须先构建 `web-app/dist`**，否则服务端会返回 503 `DIST_NOT_BUILT`（不会崩溃，会告诉你缺什么）。
+
+### 常见问题
+
+| 现象 | 原因 |
+|---|---|
+| 页面 503 `DIST_NOT_BUILT` | 还没构建前端，执行 `npm --prefix web-app run build` |
+| AI 回复很模板化 | 未配置 `DEMO_AI_API_KEY`，走的是离线演示 |
+| 「找知乎依据」报错 | 未配置 `ZHIHU_ACCESS_SECRET` |
 
 ## 目录
 
