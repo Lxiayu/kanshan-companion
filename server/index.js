@@ -1,6 +1,6 @@
 import { createServer } from 'node:http'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
-import { existsSync, createReadStream } from 'node:fs'
+import { existsSync, createReadStream, statSync } from 'node:fs'
 import { extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -388,16 +388,30 @@ async function serveStatic(req, res, pathname) {
   const target = normalize(join(DIST, decoded))
   if (!target.startsWith(DIST)) return sendJson(res, 403, { error: 'FORBIDDEN' })
 
+  // 必须区分「文件」与「目录」：/ 和 /assets 会解析到目录，
+  // 直接 createReadStream 目录会抛 EISDIR 并让整个进程退出。
+  const isFile = (candidate) => {
+    try {
+      return statSync(candidate).isFile()
+    } catch {
+      return false
+    }
+  }
+
   // 只有「看起来是前端路由」的请求才回退到 index.html。
   // 带扩展名的请求（/assets/xxx.js、/logo.png）缺失时必须 404：
   // 否则浏览器在 nosniff 下报 MIME 错误，把「资源没发上去」伪装成「页面脚本坏了」。
+  const hasFile = isFile(target)
   const requestedExt = extname(target).toLowerCase()
   const isPageRequest = !requestedExt || requestedExt === '.html'
-  if (!isPageRequest && !existsSync(target)) {
+  if (!hasFile && !isPageRequest) {
     return sendJson(res, 404, { error: 'NOT_FOUND' })
   }
 
-  const filePath = existsSync(target) ? target : join(DIST, 'index.html')
+  const filePath = hasFile ? target : join(DIST, 'index.html')
+  if (!isFile(filePath)) {
+    return sendJson(res, 503, { error: 'DIST_NOT_BUILT', hint: 'Run npm --prefix web-app run build first.' })
+  }
   const type = MIME[extname(filePath).toLowerCase()] || 'application/octet-stream'
   const isHtml = type.startsWith('text/html')
   res.writeHead(200, {
@@ -405,7 +419,13 @@ async function serveStatic(req, res, pathname) {
     'Cache-Control': isHtml ? 'no-cache' : 'public, max-age=31536000, immutable',
     'X-Content-Type-Options': 'nosniff',
   })
-  createReadStream(filePath).pipe(res)
+  const stream = createReadStream(filePath)
+  stream.on('error', () => {
+    // 读取中途失败时不要把进程带崩，尽力返回 500。
+    if (!res.headersSent) sendJson(res, 500, { error: 'READ_FAILED' })
+    else res.destroy()
+  })
+  stream.pipe(res)
 }
 
 /* ---------------- server ---------------- */

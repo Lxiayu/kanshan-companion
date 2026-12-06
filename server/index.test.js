@@ -194,6 +194,30 @@ test('真正的静态资源缺失时返回 404，不回退成 HTML', async () =>
   }
 })
 
+test('根路径与目录请求返回页面而不是崩溃（EISDIR 回归）', async () => {
+  const server = createAppServer({ env: DEMO_ENV, fetchImpl: fakeFetch(), quota: createMemoryQuota() })
+  const port = await listen(server)
+  const base = `http://127.0.0.1:${port}`
+  try {
+    // "/" 会解析到 dist 目录：曾经因把目录当文件读而抛 EISDIR，进程直接退出。
+    const home = await fetch(`${base}/`)
+    assert.equal(home.status, 200)
+    assert.match(home.headers.get('content-type') || '', /text\/html/)
+    await home.text()
+
+    // 目录型路径同样回退到 index.html，不应抛错。
+    const dir = await fetch(`${base}/assets`)
+    assert.equal(dir.status, 200)
+    assert.match(dir.headers.get('content-type') || '', /text\/html/)
+    await dir.text()
+
+    // 服务仍然活着。
+    assert.equal((await fetch(`${base}/api/health`)).status, 200)
+  } finally {
+    server.close()
+  }
+})
+
 test('健康检查显示 AI 与知乎均已配置', async () => {
   const server = createAppServer({ env: { DEMO_AI_API_KEY: 'k', ZHIHU_ACCESS_SECRET: 's' }, fetchImpl: fakeFetch(), quota: createMemoryQuota(), serveFrontend: false })
   const port = await listen(server)
